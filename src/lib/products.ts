@@ -23,10 +23,9 @@ export const products: Product[] = [
     description: 'A premium tee built around soft cotton, a relaxed fit, and bold cultural identity.',
     price: 10000,
     collection: 'tshirts',
-    images: ['/images/kwatam_pink.jpeg','/images/kwatap_pink.jpeg','/images/kwatam_white.jpeg','/images/kwatap_white.jpeg','/images/kwatam_black.jpeg', '/images/kwatap_black.jpeg', '/images/kwatam_brown.jpeg','/images/kwatap_brown.jpeg',],
+    images: ['/images/kwatam_white.jpeg','/images/kwatap_white.jpeg','/images/kwatam_black.jpeg', '/images/kwatap_black.jpeg', '/images/kwatam_brown.jpeg','/images/kwatap_brown.jpeg',],
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     colors: [
-      { name: 'Pink', hex: '#E96D9C' },
       { name: 'White', hex: '#F5F5F5' },
       { name: 'Black', hex: '#111111' },
       { name: 'Maroon', hex: '#800000' },

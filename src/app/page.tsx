@@ -3,7 +3,7 @@ import Link from 'next/link';
 import styles from './page.module.css';
 
 const featuredProducts = [
-  { id: 1, name: 'Kwata Pikin T-Shirt', price: '10,000 XAF', image: '/images/kwatam_pink.jpeg', hoverImage: '/images/kwatap_pink.jpeg' },
+  { id: 1, name: 'Kwata Pikin T-Shirt', price: '10,000 XAF', image: '/images/kwatap_white.jpeg', hoverImage: '/images/kwatam_white.jpeg' },
   { id: 2, name: 'Kwata Pikin Hoodie', price: '20,000 XAF', image: '/images/hoodie_blackb.jpeg', hoverImage: '/images/hoodie_blackf.jpeg' },
   { id: 3, name: 'Face Cap', price: '5,000 XAF', image: '/images/cap.png', hoverImage: '/images/cap.png' },
 ];
