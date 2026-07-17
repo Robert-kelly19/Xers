@@ -1,8 +1,12 @@
+'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
+import { formatPriceForCurrency, useCurrency } from '@/lib/currency';
 import { collections, getProductsByCollection } from '@/lib/products';
 
 export default function CollectionDetailPage({ params }: { params: { slug: string } }) {
+  const { currencyCode, exchangeRate } = useCurrency();
   const collection = collections.find((item) => item.slug === params.slug);
   const collectionProducts = collection ? getProductsByCollection(collection.slug) : [];
 
@@ -39,7 +43,7 @@ export default function CollectionDetailPage({ params }: { params: { slug: strin
                 <Image src={product.images[0]} alt={product.name} fill style={{ objectFit: 'cover', borderRadius: '12px' }} />
               </div>
               <h2 style={{ fontSize: '1rem', marginBottom: '0.35rem' }}>{product.name}</h2>
-              <p style={{ color: '#666', fontSize: '0.95rem' }}>{product.price.toLocaleString()} XAF</p>
+              <p style={{ color: '#666', fontSize: '0.95rem' }}>{formatPriceForCurrency(product.price, currencyCode, exchangeRate)}</p>
             </Link>
           ))}
         </div>
