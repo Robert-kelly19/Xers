@@ -68,6 +68,22 @@ function getCurrencyCodeFromCountry(countryCode?: string) {
   return 'XAF';
 }
 
+function isCameroonTimezone(timezone?: string) {
+  if (!timezone) {
+    return false;
+  }
+
+  const normalized = timezone.toLowerCase();
+  return normalized === 'africa/douala' || normalized === 'africa/yaounde';
+}
+
+function isCameroonLocale(locale?: string, languages?: readonly string[]) {
+  const candidates = [locale, ...(languages ?? [])].filter(Boolean) as string[];
+  const normalized = candidates.map((value) => value.toLowerCase()).join(' ');
+
+  return normalized.includes('cm') || normalized.includes('fr-cm') || normalized.includes('en-cm');
+}
+
 function getCurrencyCodeFromLocale(locale?: string) {
   if (!locale) {
     return 'XAF' as CurrencyCode;
@@ -132,31 +148,42 @@ function writeCachedCurrency(currencyCode: CurrencyCode, exchangeRate: number) {
 }
 
 async function detectCurrencyState(): Promise<CurrencyState> {
+  let currencyCode: CurrencyCode = 'XAF';
+
+  if (typeof window !== 'undefined') {
+    try {
+      const response = await fetch('https://ipapi.co/json/');
+      if (response.ok) {
+        const data = await response.json();
+        currencyCode = getCurrencyCodeFromCountry(data?.country_code);
+      }
+    } catch {
+      currencyCode = 'XAF';
+    }
+
+    const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const locale = window.navigator.language;
+    const languages = window.navigator.languages ?? [];
+
+    if (currencyCode === 'XAF' && (isCameroonTimezone(timeZone) || isCameroonLocale(locale, languages))) {
+      currencyCode = 'XAF';
+    } else if (currencyCode === 'XAF') {
+      currencyCode = getCurrencyCodeFromLocale(locale);
+    }
+  }
+
+  if (currencyCode === 'XAF') {
+    const exchangeRate = EXCHANGE_RATE_BY_CURRENCY.XAF;
+    writeCachedCurrency('XAF', exchangeRate);
+    return { currencyCode: 'XAF', exchangeRate };
+  }
+
   const cached = readCachedCurrency();
   if (cached) {
     return {
       currencyCode: cached.currencyCode,
       exchangeRate: cached.exchangeRate,
     };
-  }
-
-  let currencyCode: CurrencyCode = 'XAF';
-
-  try {
-    if (typeof window !== 'undefined') {
-      const response = await fetch('https://ipapi.co/json/');
-      if (response.ok) {
-        const data = await response.json();
-        currencyCode = getCurrencyCodeFromCountry(data?.country_code);
-      }
-    }
-  } catch {
-    currencyCode = 'XAF';
-  }
-
-  if (currencyCode === 'XAF' && typeof window !== 'undefined') {
-    const locale = window.navigator.language;
-    currencyCode = getCurrencyCodeFromLocale(locale);
   }
 
   const exchangeRate = EXCHANGE_RATE_BY_CURRENCY[currencyCode] ?? EXCHANGE_RATE_BY_CURRENCY.XAF;
