@@ -24,12 +24,12 @@ export const products: Product[] = [
     price: 10000,
     collection: 'tshirts',
     images: ['/images/kwatam_pink.jpeg','/images/kwatap_pink.jpeg','/images/kwatam_white.jpeg','/images/kwatap_white.jpeg','/images/kwatam_black.jpeg', '/images/kwatap_black.jpeg', '/images/kwatam_brown.jpeg','/images/kwatap_brown.jpeg',],
-    sizes: ['S', 'M', 'L', 'XL'],
+    sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     colors: [
       { name: 'Pink', hex: '#E96D9C' },
       { name: 'White', hex: '#F5F5F5' },
       { name: 'Black', hex: '#111111' },
-      { name: 'Brown', hex: '#A1603D' },
+      { name: 'Maroon', hex: '#800000' },
     ],
   },
   {
@@ -40,7 +40,7 @@ export const products: Product[] = [
     price: 20000,
     collection: 'hoodies',
     images: ['/images/hoodie_blackb.jpeg','/images/hoodie_blackf.jpeg', '/images/hoodie_whitef.jpeg','/images/hoodie_whiteb.jpeg'],
-    sizes: ['S', 'M', 'L', 'XL'],
+    sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     colors: [
       { name: 'Black', hex: '#111111' },
       { name: 'White', hex: '#F5F5F5' },
@@ -67,7 +67,7 @@ export const products: Product[] = [
     price: 10000,
     collection: 'tshirts',
     images: ['/images/mm_pink.jpeg', '/images/njoku_pink.jpeg'],
-    sizes: ['S', 'M', 'L', 'XL'],
+    sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     colors: [
       { name: 'Pink', hex: '#E96D9C' },
     ],

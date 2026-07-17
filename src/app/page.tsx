@@ -11,6 +11,7 @@ const featuredProducts = [
 const collections = [
   { slug: 'tshirts', title: 'T-Shirt Collection', image: '/images/kwatam_white.jpeg' },
   { slug: 'hoodies', title: 'Hoodie Collection', image: '/images/hoodie_whitef.jpeg' },
+  { slug: 'caps', title: 'Cap Collection', image: '/images/cap.png' },
 ];
 
 export default function Home() {
@@ -34,7 +35,7 @@ export default function Home() {
 
       <section className={styles.section}>
         <div className={`container ${styles.sectionHeader}`}>
-          <h2>The Latest Drop</h2>
+          <h2>Latest Drop</h2>
           <Link href="/shop" className={styles.viewAll}>View All</Link>
         </div>
         <div className={`container ${styles.productGrid}`}>
@@ -62,7 +63,7 @@ export default function Home() {
 
       <section className={styles.section}>
         <div className={`container ${styles.sectionHeader}`}>
-          <h2>Campaigns</h2>
+          <h2>Collections</h2>
         </div>
         <div className={`container ${styles.collectionGrid}`}>
           {collections.map((collection) => (
@@ -79,12 +80,13 @@ export default function Home() {
       </section>
 
       <section className={styles.newsletter}>
-        <h2>NEVER MISS A DROP</h2>
-        <p>Join the movement to get early access to new collections.</p>
+        <h2>Join Our Community</h2>
+        <p>Join the kwata pikin movement to get early access to new collections.</p>
         <form className={styles.newsletterForm}>
-          <input type="email" placeholder="ENTER YOUR EMAIL" required />
-          <button type="submit">Subscribe</button>
         </form>
+        <div className={styles.whatsappLink}>
+          <a href="https://chat.whatsapp.com/J1g0k5y6J8F7G9H2" target="_blank" rel="noopener noreferrer">Join Our Whatsapp Community</a>
+        </div>
       </section>
     </div>
   );

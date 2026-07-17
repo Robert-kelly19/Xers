@@ -1,6 +1,8 @@
 import styles from './page.module.css';
 
 export default function Contact() {
+  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
+  const emailAddress = process.env.NEXT_PUBLIC_EMAIL_ADDRESS;
   return (
     <div className={styles.contactPage}>
       <section className={styles.hero}>
@@ -36,16 +38,16 @@ export default function Contact() {
             <h2>Contact Information</h2>
             <div className={styles.infoBlock}>
               <h3>Customer Support</h3>
-              <p>Email: support@xerz.com</p>
-              <p>Phone: +1 (800) 123-4567</p>
-              <p>WhatsApp: +1 (800) 123-4567</p>
+              <p>Email: {emailAddress}</p>
+              <p>Phone: {whatsappNumber}</p>
+              <p>WhatsApp: {whatsappNumber}</p>
             </div>
             
             <div className={styles.infoBlock}>
               <h3>Headquarters</h3>
-              <p>123 Fashion Ave, Suite 400</p>
-              <p>New York, NY 10001</p>
-              <p>United States</p>
+              <p>New Town, Limbe</p>
+              <p>South West Region</p>
+              <p>Cameroon</p>
             </div>
 
             <div className={styles.infoBlock}>

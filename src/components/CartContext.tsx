@@ -21,6 +21,8 @@ type CartContextValue = {
   addToCart: (item: Omit<CartItem, 'quantity'> & { quantity?: number }) => void;
   updateQuantity: (id: number, size: string, color: string, quantity: number) => void;
   removeItem: (id: number, size: string, color: string) => void;
+  removeProduct: (id: number) => void;
+  hasProduct: (id: number) => boolean;
   openDrawer: () => void;
   closeDrawer: () => void;
   clearCart: () => void;
@@ -84,6 +86,12 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     );
   };
 
+  const removeProduct = (id: number) => {
+    setCartItems((current) => current.filter((item) => item.id !== id));
+  };
+
+  const hasProduct = (id: number) => cartItems.some((item) => item.id === id);
+
   const clearCart = () => setCartItems([]);
 
   const cartCount = useMemo(() => cartItems.reduce((total, item) => total + item.quantity, 0), [cartItems]);
@@ -98,6 +106,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       addToCart,
       updateQuantity,
       removeItem,
+      removeProduct,
+      hasProduct,
       openDrawer: () => setIsDrawerOpen(true),
       closeDrawer: () => setIsDrawerOpen(false),
       clearCart,

@@ -4,15 +4,17 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useCart } from '@/components/CartContext';
 import { WHATSAPP_NUMBER } from '@/lib/config';
+import { formatBaseXafAmount, formatPriceForCurrency, useCurrency } from '@/lib/currency';
 
 export default function CartPage() {
   const { cartItems, cartTotal, updateQuantity, removeItem, clearCart } = useCart();
+  const { currencyCode, exchangeRate } = useCurrency();
 
   const handleCheckout = () => {
     const items = cartItems
       .map((item) => `• ${item.name} (${item.size}, ${item.color}) x${item.quantity}`)
       .join('\n');
-    const message = encodeURIComponent(`Hello,\n\nI would like to place an order.\n\nProducts:\n${items}\n\nTotal:\n${cartTotal.toLocaleString()} XAF\n\nCustomer Name:\nDelivery Address:`);
+    const message = encodeURIComponent(`Hello,\n\nI would like to place an order.\n\nProducts:\n${items}\n\nTotal XAF:\n${formatBaseXafAmount(cartTotal)}\n\nCustomer Name:\nDelivery Address:`);
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, '_blank', 'noopener,noreferrer');
   };
 
@@ -53,7 +55,7 @@ export default function CartPage() {
                     </div>
                   </div>
                   <div style={{ textAlign: 'right' }}>
-                    <p style={{ fontWeight: 600 }}>{(item.price * item.quantity).toLocaleString()} XAF</p>
+                    <p style={{ fontWeight: 600 }}>{formatPriceForCurrency(item.price * item.quantity, currencyCode, exchangeRate)}</p>
                     <button onClick={() => removeItem(item.id, item.size, item.color)} style={{ marginTop: '0.75rem', textDecoration: 'underline' }}>Remove</button>
                   </div>
                 </div>
@@ -64,7 +66,7 @@ export default function CartPage() {
               <h2 style={{ fontSize: '1.25rem', marginBottom: '1rem' }}>Summary</h2>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
                 <span>Subtotal</span>
-                <span>{cartTotal.toLocaleString()} XAF</span>
+                <span>{formatPriceForCurrency(cartTotal, currencyCode, exchangeRate)}</span>
               </div>
               <button onClick={handleCheckout} className="btn-primary" style={{ width: '100%', marginTop: '1rem' }}>Checkout via WhatsApp</button>
             </aside>

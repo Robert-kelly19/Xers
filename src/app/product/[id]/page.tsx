@@ -6,14 +6,18 @@ import { useEffect, useState } from 'react';
 import { useCart } from '@/components/CartContext';
 import { WHATSAPP_NUMBER } from '@/lib/config';
 import { getProductById } from '@/lib/products';
+import { formatBaseXafAmount, formatPriceForCurrency, useCurrency } from '@/lib/currency';
 import styles from './page.module.css';
 
 export default function ProductDetails({ params }: { params: { id: string } }) {
-  const { addToCart } = useCart();
+  const { addToCart, removeProduct, hasProduct } = useCart();
+  const { currencyCode, exchangeRate } = useCurrency();
   const product = getProductById(params.id);
   const [selectedSize, setSelectedSize] = useState('');
   const [selectedColor, setSelectedColor] = useState('');
   const [selectedImage, setSelectedImage] = useState(0);
+
+  const inCart = product ? hasProduct(product.id) : false;
 
   useEffect(() => {
     if (!product) return;
@@ -47,10 +51,20 @@ export default function ProductDetails({ params }: { params: { id: string } }) {
     });
   };
 
+  const handlePrimaryAction = () => {
+    if (inCart) {
+      removeProduct(product.id);
+      return;
+    }
+
+    handleAddToCart();
+  };
+
   const handleBuyNow = () => {
+    if (!selectedSize || !selectedColor) return;
     handleAddToCart();
     const message = encodeURIComponent(
-      `Hello,\n\nI would like to buy the ${product.name} in ${selectedSize} / ${selectedColor}.\n\nTotal: ${product.price.toLocaleString()} XAF`
+      `Hello,\n\nI would like to buy the ${product.name} in ${selectedSize} / ${selectedColor}.\n\nBase XAF Price: ${formatBaseXafAmount(product.price)}\n\nTotal XAF Price: ${formatBaseXafAmount(product.price)}`
     );
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, '_blank', 'noopener,noreferrer');
   };
@@ -74,7 +88,7 @@ export default function ProductDetails({ params }: { params: { id: string } }) {
         <div className={styles.info}>
           <div className={styles.header}>
             <h1>{product.name}</h1>
-            <span className={styles.price}>{product.price.toLocaleString()} XAF</span>
+            <span className={styles.price}>{formatPriceForCurrency(product.price, currencyCode, exchangeRate)}</span>
           </div>
 
           <p className={styles.description}>{product.description}</p>
@@ -115,8 +129,8 @@ export default function ProductDetails({ params }: { params: { id: string } }) {
           </div>
 
           <div className={styles.actions}>
-            <button className={styles.addBtn} type="button" onClick={handleAddToCart}>
-              Add to Cart
+            <button className={styles.addBtn} type="button" onClick={handlePrimaryAction}>
+              {inCart ? 'Remove From Cart' : 'Add To Cart'}
             </button>
             <button className={styles.buyBtn} type="button" onClick={handleBuyNow}>
               Buy it Now
@@ -133,10 +147,10 @@ export default function ProductDetails({ params }: { params: { id: string } }) {
             </div>
             <div className={styles.accordionItem}>
               <button className={styles.accordionHeader} type="button">
-                <span>Shipping & Returns</span>
+                <span>Shipping</span>
                 <span>+</span>
               </button>
-              <div className={styles.accordionContent}>Fast dispatch and easy returns within 14 days of delivery when items are unworn and in original condition.</div>
+              <div className={styles.accordionContent}>Shipping costs are confirmed based on your location before payment is finalized.</div>
             </div>
             <div className={styles.accordionItem}>
               <button className={styles.accordionHeader} type="button">

@@ -22,6 +22,18 @@
   object-fit: cover;
 }
 
+.whatsappLink {
+  margin-top: var(--spacing-md);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: white;
+  background-color: black;
+  padding: 1rem 3rem;
+  border-radius: 4px;
+  text-decoration: none;
+}
+
 .heroVideo {
   position: absolute;
   top: 0;
@@ -282,7 +294,7 @@
 
 @media (min-width: 768px) {
   .collectionGrid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 

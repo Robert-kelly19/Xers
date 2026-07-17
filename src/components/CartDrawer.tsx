@@ -5,9 +5,11 @@ import Link from 'next/link';
 import { useCart } from './CartContext';
 import styles from './CartDrawer.module.css';
 import { WHATSAPP_NUMBER } from '@/lib/config';
+import { formatBaseXafAmount, formatPriceForCurrency, useCurrency } from '@/lib/currency';
 
 export default function CartDrawer() {
   const { cartItems, cartTotal, isDrawerOpen, closeDrawer, updateQuantity, removeItem } = useCart();
+  const { currencyCode, exchangeRate } = useCurrency();
 
   if (!isDrawerOpen) return null;
 
@@ -15,7 +17,7 @@ export default function CartDrawer() {
     const items = cartItems
       .map((item) => `• ${item.name} (${item.size}, ${item.color}) x${item.quantity}`)
       .join('\n');
-    const message = encodeURIComponent(`Hello,\n\nI would like to place an order.\n\nProducts:\n${items}\n\nTotal:\n${cartTotal.toLocaleString()} XAF\n\nCustomer Name:\nDelivery Address:`);
+    const message = encodeURIComponent(`Hello,\n\nI would like to place an order.\n\nProducts:\n${items}\n\nTotal XAF:\n${formatBaseXafAmount(cartTotal)}\n\nCustomer Name:\nDelivery Address:`);
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, '_blank', 'noopener,noreferrer');
   };
 
@@ -55,7 +57,7 @@ export default function CartDrawer() {
                     </div>
                   </div>
                   <div style={{ textAlign: 'right' }}>
-                    <p style={{ fontWeight: 600 }}>{(item.price * item.quantity).toLocaleString()} XAF</p>
+                    <p style={{ fontWeight: 600 }}>{formatPriceForCurrency(item.price * item.quantity, currencyCode, exchangeRate)}</p>
                     <button style={{ marginTop: '0.5rem', textDecoration: 'underline' }} onClick={() => removeItem(item.id, item.size, item.color)}>Remove</button>
                   </div>
                 </div>
@@ -68,7 +70,7 @@ export default function CartDrawer() {
           <div className={styles.footer}>
             <div className={styles.subtotal}>
               <span>Subtotal</span>
-              <span>{cartTotal.toLocaleString()} XAF</span>
+              <span>{formatPriceForCurrency(cartTotal, currencyCode, exchangeRate)}</span>
             </div>
             <p className={styles.shippingText}>Shipping & taxes calculated at checkout</p>
             <Link href="/cart" onClick={closeDrawer} className="btn-primary" style={{ display: 'block', textAlign: 'center', marginBottom: '0.75rem' }}>View Cart</Link>
