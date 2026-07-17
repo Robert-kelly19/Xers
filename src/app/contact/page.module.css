@@ -1,0 +1,84 @@
+.contactPage {
+  padding-top: 80px;
+  min-height: 100vh;
+}
+
+.hero {
+  background-color: var(--secondary);
+  color: var(--background);
+  padding: var(--spacing-xl) 0;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(3rem, 6vw, 5rem);
+}
+
+.section {
+  padding: var(--spacing-xl) 0;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-xl);
+}
+
+@media (min-width: 768px) {
+  .container {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.formSection h2, .infoSection h2 {
+  font-size: 2rem;
+  margin-bottom: var(--spacing-md);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.formGroup label {
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.formGroup input, .formGroup textarea {
+  width: 100%;
+  padding: 1rem;
+  background-color: #F9F9F9;
+  border: 1px solid var(--border);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.formGroup input:focus, .formGroup textarea:focus {
+  border-color: var(--foreground);
+}
+
+.infoBlock {
+  margin-bottom: var(--spacing-md);
+}
+
+.infoBlock h3 {
+  font-size: 1.25rem;
+  margin-bottom: var(--spacing-xs);
+}
+
+.infoBlock p {
+  color: var(--muted);
+  line-height: 1.6;
+}

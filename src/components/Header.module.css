@@ -1,6 +1,47 @@
-.header {
+.marquee {
   position: fixed;
   top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 110;
+  background-color: #111111;
+  color: #ffffff;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+.marqueeTrack {
+  display: flex;
+  width: max-content;
+  gap: 2rem;
+  padding: 0.7rem 1rem;
+  white-space: nowrap;
+  animation: marqueeScroll 16s linear infinite;
+}
+
+.marqueeTrack:hover {
+  animation-play-state: paused;
+}
+
+.marqueeTrack span {
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+@keyframes marqueeScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.header {
+  position: fixed;
+  top: 36px;
   left: 0;
   width: 100%;
   background-color: var(--background);

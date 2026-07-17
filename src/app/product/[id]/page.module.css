@@ -1,0 +1,262 @@
+.pdpPage {
+  padding-top: 80px;
+  min-height: 100vh;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1.5rem 3rem;
+}
+
+@media (min-width: 1024px) {
+  .container {
+    flex-direction: row;
+    align-items: flex-start;
+    min-height: calc(100vh - 80px);
+    padding: 0 2rem 3rem;
+  }
+}
+
+.gallery {
+  flex: 1.2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  padding: 0;
+  overflow-y: auto;
+}
+
+@media (min-width: 1024px) {
+  .gallery {
+    padding: 1.5rem 0;
+  }
+}
+
+.mainImage {
+  width: 100%;
+  aspect-ratio: 3/4;
+  background-color: #F5F5F5;
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem;
+}
+
+.thumbnails {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing-sm);
+}
+
+.thumbnail {
+  aspect-ratio: 3/4;
+  background-color: #EAEAEA;
+  cursor: pointer;
+  border: 1px solid transparent;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.8rem;
+}
+
+.thumbnail:hover {
+  border-color: var(--foreground);
+}
+
+.info {
+  flex: 1;
+  padding: 0.5rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+@media (min-width: 1024px) {
+  .info {
+    max-width: 560px;
+    padding: 1.5rem 0 1.5rem 1rem;
+    overflow-y: auto;
+  }
+}
+
+.header h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: var(--spacing-xs);
+}
+
+.price {
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.description {
+  line-height: 1.6;
+  color: var(--secondary);
+}
+
+.variants {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.variantLabel {
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  display: flex;
+  justify-content: space-between;
+}
+
+.sizeGuide {
+  color: var(--muted);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.sizeOptions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing-sm);
+}
+
+.sizeOption {
+  padding: 1rem 0;
+  text-align: center;
+  border: 1px solid var(--border);
+  background: transparent;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all var(--transition-fast);
+}
+
+.sizeOption:hover {
+  border-color: var(--foreground);
+}
+
+.sizeOption.selected {
+  background-color: var(--foreground);
+  color: var(--background);
+  border-color: var(--foreground);
+}
+
+.colorOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.colorOption {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  background: transparent;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.colorOption.selected {
+  border-color: var(--foreground);
+  background-color: rgba(17, 17, 17, 0.05);
+}
+
+.colorSwatch {
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(17, 17, 17, 0.15);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.addBtn {
+  background-color: var(--foreground);
+  color: var(--background);
+  padding: 1.25rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: none;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.addBtn:hover {
+  background-color: var(--muted);
+}
+
+.buyBtn {
+  background-color: transparent;
+  color: var(--foreground);
+  padding: 1.25rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--foreground);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.buyBtn:hover {
+  background-color: var(--foreground);
+  color: var(--background);
+}
+
+.accordions {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+}
+
+.accordionItem {
+  border-bottom: 1px solid var(--border);
+}
+
+.accordionHeader {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 0;
+  font-family: var(--font-body);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.accordionContent {
+  padding-bottom: 1.5rem;
+  line-height: 1.6;
+  color: var(--muted);
+  display: none;
+}
+
+.accordionItem:hover .accordionContent,
+.accordionItem:focus-within .accordionContent {
+  display: block;
+}
+
+.backLink {
+  margin-top: 0.5rem;
+  color: var(--foreground);
+  text-decoration: underline;
+  font-weight: 600;
+}

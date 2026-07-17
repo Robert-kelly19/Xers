@@ -1,95 +1,91 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Image from 'next/image';
+import Link from 'next/link';
+import styles from './page.module.css';
+
+const featuredProducts = [
+  { id: 1, name: 'Kwata Pikin T-Shirt', price: '10,000 XAF', image: '/images/kwatam_pink.jpeg', hoverImage: '/images/kwatap_pink.jpeg' },
+  { id: 2, name: 'Kwata Pikin Hoodie', price: '20,000 XAF', image: '/images/hoodie_blackb.jpeg', hoverImage: '/images/hoodie_blackf.jpeg' },
+  { id: 3, name: 'Face Cap', price: '5,000 XAF', image: '/images/cap.png', hoverImage: '/images/cap.png' },
+];
+
+const collections = [
+  { slug: 'tshirts', title: 'T-Shirt Collection', image: '/images/kwatam_white.jpeg' },
+  { slug: 'hoodies', title: 'Hoodie Collection', image: '/images/hoodie_whitef.jpeg' },
+];
 
 export default function Home() {
   return (
-    <main className={styles.main}>
-      <div className={styles.description}>
-        <p>
-          Get started by editing&nbsp;
-          <code className={styles.code}>src/app/page.tsx</code>
-        </p>
-        <div>
-          <a
-            href="https://vercel.com?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            By{" "}
-            <Image
-              src="/vercel.svg"
-              alt="Vercel Logo"
-              className={styles.vercelLogo}
-              width={100}
-              height={24}
-              priority
-            />
-          </a>
+    <div className={styles.main}>
+      <section className={styles.hero}>
+        <div className={styles.heroMedia}>
+          <Image src="/images/hero.png" alt="Kwata Pikin featured collection" fill priority className={styles.heroImage} />
         </div>
-      </div>
+        <div className={styles.heroOverlay}></div>
+        <div className={styles.heroContent}>
+          <span className={styles.heroCollection}>KWATA PIKIN COLLECTION</span>
+          <h1>KWATA PIKIN.</h1>
+          <p>Child Of The Universe.</p>
+          <div className={styles.heroButtons}>
+            <Link href="/shop" className={styles.btnPrimaryLight}>Shop The Drop</Link>
+            <Link href="#" className={styles.btnSecondaryLight}>Join Community</Link>
+          </div>
+        </div>
+      </section>
 
-      <div className={styles.center}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js Logo"
-          width={180}
-          height={37}
-          priority
-        />
-      </div>
+      <section className={styles.section}>
+        <div className={`container ${styles.sectionHeader}`}>
+          <h2>The Latest Drop</h2>
+          <Link href="/shop" className={styles.viewAll}>View All</Link>
+        </div>
+        <div className={`container ${styles.productGrid}`}>
+          {featuredProducts.map((product, index) => (
+            <Link href={`/product/${product.id}`} key={product.id} className={styles.productCard}>
+              <div className={styles.productImage}>
+                <Image src={product.image} alt={product.name} fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" className={styles.imgPrimary} priority={index === 0} />
+                <Image src={product.hoverImage} alt={`${product.name} alternate view`} fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" className={styles.imgHover} />
+                <button className={styles.quickAdd}>Quick Add - {product.price}</button>
+              </div>
+              <div className={styles.productInfo}>
+                <h3>{product.name}</h3>
+                <span className={styles.price}>{product.price}</span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
 
-      <div className={styles.grid}>
-        <a
-          href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          className={styles.card}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2>
-            Docs <span>-&gt;</span>
-          </h2>
-          <p>Find in-depth information about Next.js features and API.</p>
-        </a>
+      <section className={styles.promoBanner}>
+        <h2>BUY 3 ITEMS<br />GET A TEE FREE</h2>
+        <p>Automatically applied at checkout. Valid for a limited time only.</p>
+        <Link href="/shop" className="btn-secondary" style={{ borderColor: 'white', color: 'white' }}>Shop Now</Link>
+      </section>
 
-        <a
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          className={styles.card}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2>
-            Learn <span>-&gt;</span>
-          </h2>
-          <p>Learn about Next.js in an interactive course with&nbsp;quizzes!</p>
-        </a>
+      <section className={styles.section}>
+        <div className={`container ${styles.sectionHeader}`}>
+          <h2>Campaigns</h2>
+        </div>
+        <div className={`container ${styles.collectionGrid}`}>
+          {collections.map((collection) => (
+            <Link key={collection.slug} href={`/collections/${collection.slug}`} className={styles.collectionCard}>
+              <Image src={collection.image} alt={collection.title} fill sizes="(max-width: 768px) 100vw, 50vw" />
+              <div className={styles.collectionCardOverlay}></div>
+              <div className={styles.collectionCardContent}>
+                <h3>{collection.title}</h3>
+                <span className={styles.viewAll}>Explore</span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
 
-        <a
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          className={styles.card}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2>
-            Templates <span>-&gt;</span>
-          </h2>
-          <p>Explore starter templates for Next.js.</p>
-        </a>
-
-        <a
-          href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          className={styles.card}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2>
-            Deploy <span>-&gt;</span>
-          </h2>
-          <p>
-            Instantly deploy your Next.js site to a shareable URL with Vercel.
-          </p>
-        </a>
-      </div>
-    </main>
+      <section className={styles.newsletter}>
+        <h2>NEVER MISS A DROP</h2>
+        <p>Join the movement to get early access to new collections.</p>
+        <form className={styles.newsletterForm}>
+          <input type="email" placeholder="ENTER YOUR EMAIL" required />
+          <button type="submit">Subscribe</button>
+        </form>
+      </section>
+    </div>
   );
 }
